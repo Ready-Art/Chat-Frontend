@@ -7,8 +7,6 @@ app**. No backend, no build step, no runtime dependencies: host these files on a
 server and every visitor connects to **their own** TabbyAPI / OpenAI-compatible server from the
 login card.
 
-Live instance: **https://fe.ready.art/chat**
-
 ## How it works
 
 - **Local-first & private.** All chats, characters, lorebooks, knowledge and keys live in the
