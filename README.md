@@ -58,7 +58,7 @@ list, sidebar library and settings panels:
 
 | Mode | For | Highlights |
 |------|-----|-----------|
-| 🎭 **Roleplay** | Character-driven storytelling | Characters, personas, lorebooks, scenes, Scenario Builder, Isekai, Gamer System, dice, emotions, Scene Cast, story continuation |
+| 🎭 **Roleplay** | Character-driven storytelling | Characters, personas, lorebooks, scenes, Scenario Builder, Isekai, Gamer System, reputation, dice, emotions, Scene Cast, story continuation |
 | 🤖 **Assistant** | General questions, code, agentic tasks | MCP tools, Open-Terminal terminal/browser/files, knowledge grounding, tool cards |
 | 🛠 **Agentic** | Autonomous tool-using runs | Everything in Assistant, plus an Agent setup tab, a quick-control bar, and delegatable **subagents** |
 
@@ -143,6 +143,22 @@ gacha, patron and dice.
   and a custom name; a **private HUD** toggle keeps NPCs from perceiving it.
 - **Cache-safe** — progression rides an ephemeral state note; the prompt prefix never re-prefills
   as you level. Forks and story continuations carry your progress.
+
+### Reputation tracker ⭐
+An optional layer on the **whole chat** — how the world sees your persona. Works on its own (RPG
+mode off) or alongside everything else; changes ride the same single post-reply engine pass.
+
+- **Fame & infamy** global tracks plus **faction standing** (-100..100) with tier ladders:
+  Hated → Hostile → Wary → Neutral → Friendly → Honored → Revered → Exalted (fame: Unknown →
+  Legendary; infamy: Nobody → Legendary).
+- **Standing shapes behavior** — hostile factions refuse, overcharge or hunt you; friendly ones
+  offer discounts, introductions and quests. Deeds spread as rumor; secrets can surface later.
+- **One-click seed from the Scenario Builder's world factions**; new factions the story
+  establishes gain tracks automatically. Personal NPC dispositions stay on the RPG sheet —
+  reputation is the faction-level layer.
+- **Standing bars + tier badges**, a track editor and a change log in the Reputation tab.
+  Cache-safe: standings ride an ephemeral note, so the prompt prefix never re-prefills as your
+  reputation shifts. Forks and story continuations carry it.
 
 ### Dice, emotions & continuity
 - **Dice rolls** — DnD-style checks with a dice tray, auto-roll option, and outcomes that feed the
@@ -465,6 +481,7 @@ web/static/
     chargen.js       # generators (character/persona/book/scenario/CYOA/gacha)
     isekai.js        # Isekai text-adventure system (worlds, powers, chaos fate)
     gamer.js         # Gamer System (levels, XP, skills, stat points, System voice)
+    reputation.js    # reputation tracker (fame, infamy, faction standing, tiers)
     prompt.js        # system-prompt assembly
     knowledge.js     # knowledge base / semantic RAG
     sync.js          # E2EE sync engine
