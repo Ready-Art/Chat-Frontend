@@ -58,7 +58,7 @@ list, sidebar library and settings panels:
 
 | Mode | For | Highlights |
 |------|-----|-----------|
-| 🎭 **Roleplay** | Character-driven storytelling | Characters, personas, lorebooks, scenes, Scenario Builder, Isekai, dice, emotions, Scene Cast, story continuation |
+| 🎭 **Roleplay** | Character-driven storytelling | Characters, personas, lorebooks, scenes, Scenario Builder, Isekai, Gamer System, dice, emotions, Scene Cast, story continuation |
 | 🤖 **Assistant** | General questions, code, agentic tasks | MCP tools, Open-Terminal terminal/browser/files, knowledge grounding, tool cards |
 | 🛠 **Agentic** | Autonomous tool-using runs | Everything in Assistant, plus an Agent setup tab, a quick-control bar, and delegatable **subagents** |
 
@@ -124,6 +124,25 @@ and dropped into a preset world at a moment of **extreme peril**, fighting for y
   keeps moving and the choice stays yours.
 - **Health & inventory** are tracked by the RPG engine (an isekai-flavored sheet is armed
   automatically when RPG mode is off). Forks and story continuations carry the whole setup.
+
+### Gamer System mode 🎮
+The classic **"Gamer"** system: reality runs on game rules for your persona alone. A private
+**System** interface — only you can see it — overlays the story, and it stacks with Isekai, CYOA,
+gacha, patron and dice.
+
+- **Status screen** — HP/MP, STR/DEX/INT/VIT/WIS/LUK, level & XP, unspent stat points, skills,
+  quests and inventory, with a read-only **📊 Status window**. A Gamer sheet is armed automatically
+  when RPG mode is off; an existing sheet (e.g. Isekai's) just gains the missing stats.
+- **Engine-owned progression** — the story reports XP; the client derives levels, grants **+3 stat
+  points per level**, and the System announces the level-up in the next reply. Allocate points
+  in-story ("put 2 into STR").
+- **Skills that grow with use** — acquired through practice, observation or instruction;
+  proficiency carries into level-ups. Editable manually, tracked automatically.
+- **System notifications** — bracketed alerts (`[System: …]`) render as styled interface boxes:
+  quests, loot, skill gains, warnings. Five System voices (neutral/snarky/cold/cheerful/ominous)
+  and a custom name; a **private HUD** toggle keeps NPCs from perceiving it.
+- **Cache-safe** — progression rides an ephemeral state note; the prompt prefix never re-prefills
+  as you level. Forks and story continuations carry your progress.
 
 ### Dice, emotions & continuity
 - **Dice rolls** — DnD-style checks with a dice tray, auto-roll option, and outcomes that feed the
@@ -445,6 +464,7 @@ web/static/
     subagents.js     # Agentic subagents
     chargen.js       # generators (character/persona/book/scenario/CYOA/gacha)
     isekai.js        # Isekai text-adventure system (worlds, powers, chaos fate)
+    gamer.js         # Gamer System (levels, XP, skills, stat points, System voice)
     prompt.js        # system-prompt assembly
     knowledge.js     # knowledge base / semantic RAG
     sync.js          # E2EE sync engine
