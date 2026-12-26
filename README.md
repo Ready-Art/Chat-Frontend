@@ -385,7 +385,7 @@ web/static/
     knowledge.js     # knowledge base / semantic RAG
     sync.js          # E2EE sync engine
     crypto.js        # PQ hybrid crypto (Argon2id + ML-KEM-1024 + AES-GCM)
-    vendor/          # vendored noble crypto + xterm.js (MIT/ISC)
+    vendor/          # vendored noble crypto + xterm.js (MIT)
     …                # cast, persona, presets, dice, media, tags, transcript,
                      # markdown, highlight, etc.
 ```
@@ -412,4 +412,4 @@ the hardware ceiling. Issues and PRs welcome on the respective repos against the
 ## License
 
 AGPL-3.0 — see [LICENSE](LICENSE). Vendored libraries in `web/static/chat/vendor/` retain their own
-licenses (MIT/ISC).
+licenses (MIT — noble crypto, xterm.js and its fit addon).
