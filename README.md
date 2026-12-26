@@ -58,7 +58,7 @@ list, sidebar library and settings panels:
 
 | Mode | For | Highlights |
 |------|-----|-----------|
-| 🎭 **Roleplay** | Character-driven storytelling | Characters, personas, lorebooks, scenes, Scenario Builder, dice, emotions, Scene Cast, story continuation |
+| 🎭 **Roleplay** | Character-driven storytelling | Characters, personas, lorebooks, scenes, Scenario Builder, Isekai, dice, emotions, Scene Cast, story continuation |
 | 🤖 **Assistant** | General questions, code, agentic tasks | MCP tools, Open-Terminal terminal/browser/files, knowledge grounding, tool cards |
 | 🛠 **Agentic** | Autonomous tool-using runs | Everything in Assistant, plus an Agent setup tab, a quick-control bar, and delegatable **subagents** |
 
@@ -103,6 +103,27 @@ and any **leftover points stay spendable mid-story**.
 ### RPG mode & patron
 - **RPG sheet** — stats, quests, inventory, NPCs and a log, maintained as the story runs.
 - **Patron** — an optional higher-power entity that **issues quests** on a cadence while you play.
+
+### Isekai mode 🌀
+An opt-in **text-adventure system** (its own tab, beside RPG): you are torn from an ordinary life
+and dropped into a preset world at a moment of **extreme peril**, fighting for your life. Your
+**persona** plays the lead — name and description, never a preset character.
+
+- **12 preset worlds** (Marvel, Pokemon, DC Universe, High School DxD, Worm, Fate/Stay Night, Neon
+  Genesis Evangelion, Trigun, Bleach, Star Wars, One Punch Man, or an original Random World) and
+  **one of five hidden powers** (Super Strength, Super Speed, Invulnerability, Invisibility,
+  Flight) — rolled for you, or pick/re-roll in the panel.
+- **⚡ Begin** generates the opening: a random moment of intense danger, an in-world **identity**
+  and a **starting goal** (which becomes your first quest). **Amnesia** is on by default — you
+  remember your name and nothing of your past life.
+- **The power is latent** — unknown to your character until a moment of dire need awakens it. A
+  short post-reply pass detects the awakening (or reveal it manually); the reveal never re-prefills
+  the prompt cache.
+- **Chaos fate** — a 1-in-100 roll (configurable, 0 = off) on every action you send; a hit commits
+  a binding, world-appropriate catastrophe that makes things dramatically worse — but the story
+  keeps moving and the choice stays yours.
+- **Health & inventory** are tracked by the RPG engine (an isekai-flavored sheet is armed
+  automatically when RPG mode is off). Forks and story continuations carry the whole setup.
 
 ### Dice, emotions & continuity
 - **Dice rolls** — DnD-style checks with a dice tray, auto-roll option, and outcomes that feed the
@@ -423,6 +444,7 @@ web/static/
     browser.js       # Open-Terminal browser viewer parsing
     subagents.js     # Agentic subagents
     chargen.js       # generators (character/persona/book/scenario/CYOA/gacha)
+    isekai.js        # Isekai text-adventure system (worlds, powers, chaos fate)
     prompt.js        # system-prompt assembly
     knowledge.js     # knowledge base / semantic RAG
     sync.js          # E2EE sync engine
