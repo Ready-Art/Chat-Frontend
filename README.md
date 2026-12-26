@@ -23,6 +23,7 @@ card. The host only ever serves static files — it never sees a chat, a charact
 - [Assistant & Agentic](#assistant--agentic)
 - [Open-Terminal: a real computer for your agent](#open-terminal-a-real-computer-for-your-agent)
 - [Replies: fork, regenerate, continue, inspect](#replies-fork-regenerate-continue-inspect)
+- [Macros, commands & side chat](#macros-commands--side-chat)
 - [Encrypted cloud sync (post-quantum)](#encrypted-cloud-sync-post-quantum)
 - [Images](#images)
 - [Knowledge base](#knowledge-base)
@@ -179,6 +180,47 @@ Every reply carries a row of actions:
 - **⏵ Continue** — extend the last reply.
 - **✎ Edit / 🗑 Delete** — rewrite or remove any message.
 - **⧉ Copy**, **🔊 Read aloud** (TTS), **📊 Token logprobs** inspector.
+
+---
+
+## Macros, commands & side chat
+
+A two-layer macro engine plus a `/btw` side conversation.
+
+### Template macros (`{{…}}`)
+SillyTavern-style, case-insensitive substitution in character cards, the system prompt, lorebook
+entries, and your messages:
+
+- **Identity / fields:** `{{user}}`, `{{char}}`, `{{group}}`, `{{persona}}`,
+  `{{description}}` / `{{personality}}` / `{{scenario}}` / `{{appearance}}`, `{{model}}`.
+- **Time:** `{{time}}`, `{{date}}`, `{{weekday}}`, `{{isotime}}`, `{{isodate}}`,
+  `{{datetimeformat:YYYY-MM-DD HH:mm}}`.
+- **Randomness / dice:** `{{random:a,b,c}}` (or `{{random::a::b}}`), `{{pick:…}}`,
+  `{{roll:1d20+5}}` (uses the dice engine).
+- **Context:** `{{input}}`, `{{lastMessage}}` / `{{lastUserMessage}}` / `{{lastCharMessage}}`,
+  `{{idle_duration}}`.
+- **Formatting:** `{{newline}}`, `{{trim}}`, `{{// hidden comment}}`.
+
+**Cache-safe by design:** *static* macros expand everywhere; *dynamic* macros (time/random/roll/…)
+expand in your messages and freeze into history, but stay literal in the cached system prefix — so
+the append-only prompt cache is never re-prefilled. In Assistant/Agentic mode, macro expansion is
+**opt-in** (a toggle in the Macros panel); in Roleplay it's always on.
+
+### Slash commands & quick macros
+Type `/command` in the composer (or use the **⌘** picker):
+
+- `/roll 1d20+5 [dc 15]` — roll dice and post the result (Roleplay).
+- `/sys <text>` — set the chat's system override.
+- `/continue`, `/regen` — continue or regenerate the last reply.
+- `/help` — list commands and macros.
+- **Your own macros** — define `name → body` in the **Macros panel** (all modes); run with `/name`.
+  The body is expanded through the template engine and sent as your message.
+
+### `/btw` — side chat about the current chat
+`/btw [question]` opens a **separate floating Q&A thread** about the chat you're in — ask about
+characters, plot, motives, continuity, choices. The main chat's transcript is injected as reference
+context, and the side chat keeps its own conversation: **the main chat's history and prompt cache are
+never touched**. Multi-turn, runs on your active endpoint, and works in every mode.
 
 ---
 
