@@ -332,6 +332,9 @@ A deep sampler suite for the ReadyArt forks (standard fields for generic OpenAI 
 - **Reasoning effort** and a **reasoning budget** (cap thought tokens, then force the answer).
 - **Token logprobs** with a per-token inspector.
 - **Antislop `ban_regex`** to suppress patterns, and a **response prefix**.
+- **Slop list (`ban_slop`)** — ban exact words/phrases (one per line, plus an opt-in curated
+  common-slop preset). Word-boundary aware ("delve" still allows "delved"), enforced in the
+  engine with no backtracking; cost stays flat even for large lists.
 - **Seed** control per chat; **max tokens** and stop sequences.
 - Pairs with the engine's **MTP speculative decoding** and tensor-parallel paths for speed.
 
